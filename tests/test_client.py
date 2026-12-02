@@ -122,7 +122,7 @@ def json_response(data: Any, status: int = 200, **headers: str) -> httpx.Respons
 def api_handler(request: httpx.Request) -> httpx.Response:
     assert request.headers["x-api-key"] == "secret"
     assert request.headers["user-agent"].startswith("simply-connect-python/")
-    path = request.url.path.split("/api/v1/external/", 1)[1]
+    path = request.url.path.split("/api/external/v1/", 1)[1]
     if path == "endpoints":
         return json_response([ENDPOINT])
     if path == "messages" and request.method == "POST":

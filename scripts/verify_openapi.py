@@ -10,18 +10,18 @@ from typing import Any
 DEFAULT_CONTRACT = Path("../modern-simply-connect-api/contracts/openapi/v1/openapi.json")
 
 REQUIREMENTS = [
-    ("paths", "/api/v1/external/messages", "post", "responses", "202"),
-    ("paths", "/api/v1/external/messages", "get", "responses", "200"),
-    ("paths", "/api/v1/external/messages/{messageId}", "get"),
-    ("paths", "/api/v1/external/endpoints", "get"),
-    ("paths", "/api/v1/external/contacts", "get"),
-    ("paths", "/api/v1/external/contacts/{contactId}", "get"),
-    ("paths", "/api/v1/external/calls", "get"),
-    ("paths", "/api/v1/external/calls/{callId}", "get"),
-    ("paths", "/api/v1/external/call-queue", "get", "responses", "200"),
-    ("paths", "/api/v1/external/call-queue", "post", "responses", "202"),
-    ("paths", "/api/v1/external/call-queue/endpoints", "get"),
-    ("paths", "/api/v1/external/call-queue/flows", "get"),
+    ("paths", "/api/external/v1/messages", "post", "responses", "202"),
+    ("paths", "/api/external/v1/messages", "get", "responses", "200"),
+    ("paths", "/api/external/v1/messages/{messageId}", "get"),
+    ("paths", "/api/external/v1/endpoints", "get"),
+    ("paths", "/api/external/v1/contacts", "get"),
+    ("paths", "/api/external/v1/contacts/{contactId}", "get"),
+    ("paths", "/api/external/v1/calls", "get"),
+    ("paths", "/api/external/v1/calls/{callId}", "get"),
+    ("paths", "/api/external/v1/call-queue", "get", "responses", "200"),
+    ("paths", "/api/external/v1/call-queue", "post", "responses", "202"),
+    ("paths", "/api/external/v1/call-queue/endpoints", "get"),
+    ("paths", "/api/external/v1/call-queue/flows", "get"),
     ("components", "schemas", "ExternalSmsRequest"),
     ("components", "schemas", "SmsSendResult"),
     ("components", "schemas", "ExternalMessagePage"),
@@ -46,13 +46,13 @@ def main() -> int:
                 break
             value = value[segment]
 
-    parameters = document["paths"]["/api/v1/external/messages"]["post"].get("parameters", [])
+    parameters = document["paths"]["/api/external/v1/messages"]["post"].get("parameters", [])
     if not any(
         parameter.get("name") == "Idempotency-Key" and parameter.get("in") == "header"
         for parameter in parameters
         if isinstance(parameter, dict)
     ):
-        missing.append(("paths", "/api/v1/external/messages", "post", "Idempotency-Key"))
+        missing.append(("paths", "/api/external/v1/messages", "post", "Idempotency-Key"))
 
     if missing:
         print("The canonical External API contract is missing:", file=sys.stderr)

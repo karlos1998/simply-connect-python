@@ -8,7 +8,7 @@ frameworka.
 
 ```bash
 python -m pip install \
-  https://github.com/karlos1998/simply-connect-python/releases/download/v0.1.0/simply_connect-0.1.0-py3-none-any.whl
+  https://github.com/karlos1998/simply-connect-python/releases/download/v0.2.0/simply_connect-0.2.0-py3-none-any.whl
 ```
 
 Paczka obsługuje Python 3.11, 3.12, 3.13 i 3.14. Nazwa projektu w PyPI to `simply-connect`; zwykłe

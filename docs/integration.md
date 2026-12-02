@@ -27,7 +27,7 @@ SIMPLY_CONNECT_SMS_ENDPOINT_ID=019...
 ```
 
 The default API origin is `https://api.simply-connect.ovh`. Pass `base_url` only for a controlled
-development environment. The client appends `/api/v1/external` exactly once.
+development environment. The client appends `/api/external/v1` exactly once.
 
 ## Reading messages
 
