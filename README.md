@@ -12,11 +12,11 @@ scripts, background workers, Django, Flask, FastAPI, Starlette, and any other Py
 
 ## Install
 
-The immutable `v0.1.0` wheel can be installed directly from the GitHub release:
+The immutable `v0.2.0` wheel can be installed directly from the GitHub release:
 
 ```bash
 python -m pip install \
-  https://github.com/karlos1998/simply-connect-python/releases/download/v0.1.0/simply_connect-0.1.0-py3-none-any.whl
+  https://github.com/karlos1998/simply-connect-python/releases/download/v0.2.0/simply_connect-0.2.0-py3-none-any.whl
 ```
 
 The canonical PyPI project name is `simply-connect`; PyPI installation becomes available after the

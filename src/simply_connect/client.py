@@ -58,7 +58,8 @@ def _external_api_base(base_url: str) -> str:
     if parsed.scheme not in ("http", "https") or not parsed.netloc:
         raise ConfigurationError("base_url must be an absolute HTTP or HTTPS URL")
     path = parsed.path.rstrip("/")
-    suffix = "/api/v1/external"
+    path = path.removesuffix("/api/v1/external")
+    suffix = "/api/external/v1"
     if not path.endswith(suffix):
         path = f"{path}{suffix}"
     return urlunparse((parsed.scheme, parsed.netloc, f"{path}/", "", "", ""))
